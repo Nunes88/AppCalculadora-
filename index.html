@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Calculadora Nexus | Design Profissional</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 20% 30%, #0a0a2a, #030318);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fundo animado com partículas e gradiente 3D */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: linear-gradient(125deg, #0f0c29, #1a1a3e, #24243e, #0a0f2a);
+    background-size: 300% 300%;
+    animation: gradientFlow 12s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Partículas flutuantes */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(0, 255, 200, 0.15);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatUp 8s infinite linear;
+    backdrop-filter: blur(2px);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-20vh) translateX(40px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Ondas de luz no fundo */
+.light-wave {
+    position: fixed;
+    bottom: -20%;
+    left: -10%;
+    width: 120%;
+    height: 60%;
+    background: radial-gradient(ellipse at center, rgba(0, 200, 255, 0.08), transparent);
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: pulseWave 8s infinite alternate;
+    z-index: -1;
+}
+
+.light-wave:nth-child(2) {
+    top: -20%;
+    bottom: auto;
+    background: radial-gradient(ellipse at center, rgba(255, 80, 200, 0.06), transparent);
+    animation: pulseWave 10s infinite alternate-reverse;
+}
+
+@keyframes pulseWave {
+    0% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    100% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+}
+
+/* Container principal com efeito glassmorphism avançado */
+.container {
+    width: 380px;
+    padding: 28px 22px 32px 22px;
+    border-radius: 48px;
+    background: rgba(20, 20, 45, 0.45);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                0 0 0 0.5px rgba(255, 255, 255, 0.1) inset;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.6);
+}
+
+/* Relógio com efeito neon */
+.clock {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    border-radius: 60px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #0ff;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    font-family: 'Courier New', 'Fira Code', monospace;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), inset 0 0 8px rgba(0, 255, 255, 0.2);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    transition: all 0.3s;
+    animation: clockGlow 2s infinite alternate;
+}
+
+@keyframes clockGlow {
+    0% {
+        text-shadow: 0 0 2px #0ff, 0 0 5px #0ff;
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.2), inset 0 0 5px rgba(0, 255, 255, 0.1);
+    }
+    100% {
+        text-shadow: 0 0 8px #0ff, 0 0 12px #0ff;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+}
+
+/* Display da calculadora */
+.display {
+    width: 100%;
+    height: 95px;
+    border: none;
+    outline: none;
+    border-radius: 32px;
+    margin-bottom: 25px;
+    padding: 20px 24px;
+    background: rgba(8, 8, 20, 0.85);
+    color: #e0f2fe;
+    font-size: 2.3rem;
+    font-weight: 500;
+    text-align: right;
+    letter-spacing: 1px;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s;
+    font-family: 'Segoe UI', monospace;
+}
+
+.display:focus {
+    border-color: rgba(0, 255, 200, 0.4);
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 8px rgba(0, 255, 200, 0.3);
+}
+
+/* Grade de botões */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+/* Botões com efeitos 3D e animações */
+button {
+    height: 70px;
+    border: none;
+    border-radius: 28px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, rgba(35, 35, 65, 0.8), rgba(25, 25, 45, 0.9));
+    backdrop-filter: blur(8px);
+    transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.1);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+    transform: translateY(2px) scale(0.98);
+    transition: 0.05s;
+}
+
+/* Botões especiais */
+.operator {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    box-shadow: 0 6px 14px rgba(243, 156, 18, 0.3);
+    border-color: rgba(255, 200, 100, 0.4);
+}
+
+.operator:hover {
+    background: linear-gradient(135deg, #f1a100, #ff8c00);
+    box-shadow: 0 8px 18px rgba(243, 156, 18, 0.5);
+}
+
+.equal {
+    background: linear-gradient(135deg, #00b894, #00a885);
+    box-shadow: 0 6px 14px rgba(0, 184, 148, 0.4);
+    border-color: rgba(0, 255, 200, 0.4);
+}
+
+.equal:hover {
+    background: linear-gradient(135deg, #00ceb5, #00b894);
+    box-shadow: 0 8px 18px rgba(0, 184, 148, 0.6);
+}
+
+.clear {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    box-shadow: 0 6px 14px rgba(231, 76, 60, 0.3);
+}
+
+.clear:hover {
+    background: linear-gradient(135deg, #ff5e4a, #e74c3c);
+    box-shadow: 0 8px 18px rgba(231, 76, 60, 0.5);
+}
+
+/* Botão especial zero com largura maior */
+button[style*="grid-column:span 2"] {
+    background: linear-gradient(135deg, rgba(50, 50, 80, 0.9), rgba(40, 40, 70, 0.9));
+}
+
+/* Tooltip sutil nos botões (efeito visual) */
+button::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: #0ff;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    font-weight: normal;
+}
+
+button:hover::after {
+    opacity: 1;
+}
+
+/* Responsividade */
+@media (max-width: 450px) {
+    .container {
+        width: 90%;
+        padding: 20px 16px 26px 16px;
+    }
+    
+    button {
+        height: 60px;
+        font-size: 1.2rem;
+    }
+    
+    .display {
+        font-size: 1.8rem;
+        height: 80px;
+    }
+    
+    .clock {
+        font-size: 1.6rem;
+        padding: 10px 12px;
+    }
+}
+
+/* Efeito de pulsação suave no botão igual quando a expressão for válida */
+@keyframes softPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.9; }
+}
+
+/* Animação de digitação no display */
+.display-value-change {
+    animation: displayFlash 0.2s ease;
+}
+
+@keyframes displayFlash {
+    0% { text-shadow: 0 0 0px cyan; opacity: 0.9; }
+    100% { text-shadow: 0 0 8px cyan; opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="animated-bg"></div>
+<div class="particles" id="particles"></div>
+<div class="light-wave"></div>
+<div class="light-wave"></div>
+
+<div class="container">
+    <div class="clock" id="clock">00:00:00</div>
+    <input type="text" class="display" id="display" readonly aria-label="Resultado da calculadora">
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()" data-tooltip="Limpar tudo">AC</button>
+        <button onclick="appendValue('%')" data-tooltip="Porcentagem">%</button>
+        <button onclick="appendValue('/')" data-tooltip="Divisão">÷</button>
+        <button class="operator" onclick="appendValue('*')" data-tooltip="Multiplicação">×</button>
+
+        <button onclick="appendValue('7')" data-tooltip="7">7</button>
+        <button onclick="appendValue('8')" data-tooltip="8">8</button>
+        <button onclick="appendValue('9')" data-tooltip="9">9</button>
+        <button class="operator" onclick="appendValue('-')" data-tooltip="Subtração">−</button>
+
+        <button onclick="appendValue('4')" data-tooltip="4">4</button>
+        <button onclick="appendValue('5')" data-tooltip="5">5</button>
+        <button onclick="appendValue('6')" data-tooltip="6">6</button>
+        <button class="operator" onclick="appendValue('+')" data-tooltip="Adição">+</button>
+
+        <button onclick="appendValue('1')" data-tooltip="1">1</button>
+        <button onclick="appendValue('2')" data-tooltip="2">2</button>
+        <button onclick="appendValue('3')" data-tooltip="3">3</button>
+        <button class="equal" onclick="calculate()" data-tooltip="Resultado">=</button>
+
+        <button style="grid-column:span 2;" onclick="appendValue('0')" data-tooltip="0">0</button>
+        <button onclick="appendValue('.')" data-tooltip="Ponto decimal">.</button>
+        <button onclick="backspace()" data-tooltip="Apagar último">⌫</button>
+    </div>
+</div>
+
+<script>
+// ==================== RELÓGIO DIGITAL COM FORMATO AVANÇADO ====================
+function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+    const clockElement = document.getElementById('clock');
+    
+    // Efeito sutil ao mudar segundos
+    if (clockElement.innerText.slice(-2) !== s) {
+        clockElement.style.transform = 'scale(1.02)';
+        setTimeout(() => { clockElement.style.transform = 'scale(1)'; }, 100);
+    }
+    clockElement.innerHTML = `${h}:${m}:${s}`;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// ==================== CALCULADORA INTELIGENTE ====================
+const display = document.getElementById('display');
+let lastResult = null;
+let lastExpression = '';
+
+// Função para adicionar valor com verificação de segurança
+function appendValue(value) {
+    // Feedback visual
+    animateDisplay();
+    
+    // Prevenção de múltiplos operadores consecutivos
+    const lastChar = display.value.slice(-1);
+    const operators = ['+', '-', '*', '/', '%'];
+    
+    if (operators.includes(lastChar) && operators.includes(value)) {
+        // Substitui o último operador pelo novo
+        display.value = display.value.slice(0, -1) + value;
+    } 
+    else if (value === '.' && lastChar === '.') {
+        // Evita múltiplos pontos decimais no mesmo número
+        return;
+    }
+    else {
+        display.value += value;
+    }
+    
+    // Remove erro anterior se começar a digitar
+    if (display.value.includes('Erro')) {
+        display.value = value;
+    }
+}
+
+// Limpar display e memória
+function clearDisplay() {
+    animateDisplay();
+    display.value = '';
+    lastResult = null;
+    lastExpression = '';
+}
+
+// Apagar último caractere com tratamento especial
+function backspace() {
+    animateDisplay();
+    const current = display.value;
+    if (current === 'Erro' || current === 'Infinity') {
+        display.value = '';
+    } else {
+        display.value = current.slice(0, -1);
+    }
+}
+
+// Função de cálculo seguro com tratamento de expressões
+function calculate() {
+    let expression = display.value;
+    
+    if (!expression || expression === 'Erro' || expression === 'Infinity') {
+        display.value = 'Erro';
+        shakeDisplay();
+        return;
+    }
+    
+    // Substitui símbolos visuais por operadores JS
+    let calcExpression = expression.replace(/×/g, '*').replace(/÷/g, '/');
+    
+    // Tratamento especial para porcentagem
+    calcExpression = calcExpression.replace(/(\d+(?:\.\d+)?)%/g, (match, num) => {
+        return `(${num}/100)`;
+    });
+    
+    try {
+        // Validação de caracteres permitidos (apenas números, operadores, pontos e parênteses)
+        if (!/^[0-9+\-*/().%\s]+$/.test(calcExpression.replace(/×/g, '*').replace(/÷/g, '/'))) {
+            throw new Error('Caractere inválido');
+        }
+        
+        // Cálculo seguro usando Function (alternativa ao eval com mais controle)
+        // Nota: Em ambiente controlado, usamos new Function para evitar escopo global
+        const calculateFunction = new Function('return (' + calcExpression + ')');
+        let result = calculateFunction();
+        
+        // Tratamento de resultados especiais
+        if (!isFinite(result)) {
+            display.value = 'Erro';
+            shakeDisplay();
+            return;
+        }
+        
+        // Arredondamento para evitar decimais excessivos
+        if (typeof result === 'number' && result.toString().length > 12) {
+            result = parseFloat(result.toPrecision(10));
+        }
+        
+        // Formatação bonita do resultado
+        let finalResult = String(result);
+        if (finalResult.length > 18) {
+            finalResult = result.toExponential(8);
+        }
+        
+        display.value = finalResult;
+        lastResult = result;
+        lastExpression = expression;
+        
+        // Efeito visual de sucesso no botão igual
+        const equalBtn = document.querySelector('.equal');
+        equalBtn.style.transform = 'scale(1.05)';
+        setTimeout(() => { equalBtn.style.transform = ''; }, 150);
+        
+        animateDisplay(true);
+        
+    } catch (error) {
+        console.warn('Erro no cálculo:', error);
+        display.value = 'Erro';
+        shakeDisplay();
+    }
+}
+
+// Função para suporte ao teclado físico (profissional)
+function handleKeyboard(e) {
+    const key = e.key;
+    const validKeys = ['0','1','2','3','4','5','6','7','8','9','+','-','*','/','%','.','Enter','Backspace','Escape','Delete'];
+    
+    if (validKeys.includes(key)) {
+        e.preventDefault();
+        
+        if (key === 'Enter') {
+            calculate();
+        } 
+        else if (key === 'Backspace') {
+            backspace();
+        }
+        else if (key === 'Escape' || key === 'Delete') {
+            clearDisplay();
+        }
+        else {
+            let mappedKey = key;
+            if (key === '*') mappedKey = '*';
+            if (key === '/') mappedKey = '/';
+            appendValue(mappedKey);
+        }
+    }
+}
+
+document.addEventListener('keydown', handleKeyboard);
+
+// Animações visuais
+function animateDisplay(isResult = false) {
+    display.classList.add('display-value-change');
+    if (isResult) {
+        display.style.transform = 'scale(1.02)';
+        setTimeout(() => { display.style.transform = ''; }, 150);
+    }
+    setTimeout(() => {
+        display.classList.remove('display-value-change');
+    }, 200);
+}
+
+function shakeDisplay() {
+    display.style.transform = 'translateX(0px)';
+    display.style.border = '1px solid rgba(255, 60, 60, 0.6)';
+    let shakeCount = 0;
+    const shakeInterval = setInterval(() => {
+        if (shakeCount >= 6) {
+            clearInterval(shakeInterval);
+            display.style.transform = '';
+            display.style.border = '';
+            return;
+        }
+        display.style.transform = `translateX(${shakeCount % 2 === 0 ? -3 : 3}px)`;
+        shakeCount++;
+    }, 40);
+}
+
+// ==================== SISTEMA DE PARTÍCULAS DINÂMICAS ====================
+function createParticles() {
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 45;
+    
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Tamanhos variados
+        const size = Math.random() * 5 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Posição inicial aleatória
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 8}s`;
+        particle.style.animationDuration = `${Math.random() * 6 + 4}s`;
+        
+        // Opacidade e cor diferenciada
+        const hue = Math.random() * 60 + 160; // Tons de cyan/verde
+        particle.style.background = `rgba(${100 + Math.random() * 100}, ${200 + Math.random() * 55}, 255, ${Math.random() * 0.3 + 0.1})`;
+        
+        particlesContainer.appendChild(particle);
+    }
+}
+
+createParticles();
+
+// Adicionar novas partículas periodicamente para manter movimento contínuo
+setInterval(() => {
+    const particlesContainer = document.getElementById('particles');
+    if (particlesContainer.children.length < 60) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random() * 4 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `0s`;
+        particle.style.animationDuration = `${Math.random() * 5 + 3}s`;
+        particle.style.background = `rgba(0, ${180 + Math.random() * 75}, 255, ${Math.random() * 0.4})`;
+        particlesContainer.appendChild(particle);
+        
+        // Remover partícula antiga após animação
+        setTimeout(() => {
+            if (particle.parentNode) particle.remove();
+        }, 10000);
+    }
+}, 2000);
+
+// Previne erro de digitação com operadores consecutivos
+display.addEventListener('input', function(e) {
+    // Tratamento adicional para validação ao vivo (opcional)
+    let val = display.value;
+    if (val.length > 0 && /[+\-*/%]{2,}/.test(val)) {
+        // Substitui múltiplos operadores consecutivos pelo último
+        val = val.replace(/([+\-*/%])\1+/g, '$1');
+        display.value = val;
+    }
+});
+
+// Efeito de gradiente animado nos botões ao passar o mouse (melhoria visual)
+const buttons = document.querySelectorAll('button');
+buttons.forEach(btn => {
+    btn.addEventListener('mousedown', () => {
+        btn.style.transform = 'translateY(2px) scale(0.97)';
+    });
+    btn.addEventListener('mouseup', () => {
+        btn.style.transform = '';
+    });
+    btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+    });
+});
+
+// Animação inicial suave do container
+window.addEventListener('load', () => {
+    const container = document.querySelector('.container');
+    container.style.opacity = '0';
+    container.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+        container.style.transition = 'all 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+        container.style.opacity = '1';
+        container.style.transform = 'translateY(0)';
+    }, 100);
+});
+</script>
+</body>
+</html>
